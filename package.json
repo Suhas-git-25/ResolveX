@@ -1,0 +1,15 @@
+{
+  "name": "resolvex",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n client,server \"npm:dev:client\" \"npm:dev:server\"",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "test": "npm test --prefix server && node --test client/src/services/healthApi.test.js client/src/auth/authState.test.js client/src/issues/feedState.test.js client/src/admin/adminState.test.js client/src/services/adminApi.test.js && npm test --prefix client",
+    "build": "npm run build --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "vite": "^8.4.4"
+  }
+}
