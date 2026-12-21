@@ -4,7 +4,8 @@
 .session-actions { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding: .4rem 5vw; background: #fbfaf8; color: #34352f; font-size: .9rem; }
 .session-actions a { color: inherit; }
 .session-actions .button { color: white; text-decoration: none; }
-.account > .signin, .account > .button-dark { display: none; }
+.account > .signin { padding: .45rem .7rem; font-weight: 600; color: #3d463c; }
+.account > .signin:hover { color: var(--green); }
 .auth-page { min-height: 65vh; display: grid; place-items: center; padding: 4rem 1.25rem; }
 .auth-card { width: min(100%, 28rem); padding: 2.5rem; border: 1px solid #e9e6df; border-radius: 1.25rem; background: white; box-shadow: 0 18px 55px #26241812; }
 .auth-card h1 { margin: .8rem 0; font-size: clamp(2rem, 6vw, 3rem); }
@@ -237,3 +238,14 @@
   .topbar-collapse.is-open nav { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
   .account { margin-left: 0; flex-wrap: wrap; justify-content: flex-start; }
 }
+.hero-cta-group { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin-top: 1.5rem; }
+.how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 1160px; margin: 0 auto; padding: 2.75rem 0 0; }
+.how-card { padding: 1.4rem; border: 1px solid var(--line); border-radius: .9rem; background: #fff; display: grid; gap: .5rem; }
+.how-step { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #e8f3eb; color: var(--green); font-family: Manrope, sans-serif; font-weight: 800; font-size: .85rem; }
+.how-card h3 { margin: .25rem 0 0; font-family: Manrope, sans-serif; font-size: 1.05rem; }
+.how-card p { margin: 0; color: #6b7268; font-size: .9rem; line-height: 1.6; }
+.landing-preview-card { display: flex; flex-direction: column; height: 100%; }
+.landing-preview-card .card-footer { margin-top: auto; }
+.landing-preview-card .feed-issue-description { margin: .45rem 0 1rem; font-size: .9rem; }
+.landing-empty { padding: 2rem; border: 1px dashed #cfd6cc; border-radius: .9rem; background: #fff; text-align: center; color: #646b62; }
+@media (max-width: 860px) { .how-grid { grid-template-columns: 1fr; padding: 2rem 5.5% 0; } }
