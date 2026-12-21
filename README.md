@@ -10,7 +10,7 @@
 
 **ResolveX** is a full-stack MERN community issue-reporting and resolution platform built for the **Frigga Cloud Software Developer Intern** assessment. Residents and team members can report problems, support existing reports through voting, discuss progress via comments, and track every state change on a chronological activity timeline. Administrators manage triage through a dedicated, role-protected dashboard with live database statistics, centralized status transitions, priority management, and user/department assignment.
 
-- **GitHub Repository:** https://github.com/Suhas-git-25/ResolveX
+
 - **Live Demo:** *Pending deployment — follow the [Render & Vercel steps in docs/SETUP.md](docs/SETUP.md) and replace this line with your live URLs.*
 
 ---
