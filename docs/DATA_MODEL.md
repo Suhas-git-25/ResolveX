@@ -5,7 +5,7 @@ Use Mongoose schemas. Store references as ObjectIds and populate only the fields
 ## 1. User
 ```js
 {
-  name: String,          // required, 2-60 chars
+  name: String,          // required, 2-80 chars
   email: String,         // required, lowercase, unique, indexed
   passwordHash: String,  // required, select: false
   role: String,          // enum: user | admin; default user
@@ -27,7 +27,6 @@ Never accept `role` from public registration input. Create the first admin throu
   reporter: ObjectId,     // ref User, required
   assignedTo: ObjectId,  // ref User, optional
   department: String,    // optional MVP field
-  imageUrl: String,       // optional; only if upload is implemented
   resolvedAt: Date,       // optional; set when status transitions to resolved, cleared when reopened
   isDeleted: Boolean,     // default false; soft-delete marker
   deletedAt: Date,        // optional; set on soft delete
@@ -80,7 +79,7 @@ Ordinary comment reads include public comments only. Public comment creation can
 ```
 Activity logs should be append-only through application code. Do not expose internal notes or secrets in activity messages.
 
-## 6. Optional Department
+## 6. Optional Department *(Not implemented for MVP)*
 ```js
 {
   name: String,          // required, unique

@@ -80,3 +80,10 @@ Frontend (`client/src/pages/admin.test.jsx`, `client/src/admin/adminState.test.j
 
 ## 9. Record results
 For each test, record: date, build/commit, steps, expected result, actual result, pass/fail and issue link. Do not claim tests passed unless they were actually run.
+
+### Recorded automated test inventory (latest clean run)
+- **Backend (`npm test --prefix server`):** `66/66 passed` (`foundation.test.js`, `http.test.js`, `auth.test.js`, `issues.test.js`, `interactions.test.js`, `admin.test.js`, `integration.test.js`). *(Note: one subsequent local backend re-run after UI-only landing page edits hit a disk-space guard on `C:` with ~40 MB free below MongoDB's 500 MB minimum; no backend API logic changed.)*
+- **Frontend unit tests (`node --test`):** `12/12 passed` (`healthApi.test.js`, `authState.test.js`, `feedState.test.js`, `adminState.test.js`, `adminApi.test.js`).
+- **Frontend React component tests (`vitest run`):** `8/8 passed` (`admin.test.jsx`, `polish.test.jsx`).
+- **Production build (`npm run build`):** Succeeded (`client/dist`).
+- **Security audits (`npm audit`):** `0` vulnerabilities in both `server` and `client`.

@@ -1,74 +1,57 @@
-# ResolveX — Implementation Plan
+# ResolveX — Implementation Plan & Status
 
-Build in small vertical slices. Run the app and verify each phase before moving on.
+Build in small vertical slices, verify each phase before advancing, and keep documentation aligned with actual code.
 
-## Phase 0 — Project foundation
-- Create `client` with Vite React.
-- Create `server` with Express.
-- Add environment configuration and `.gitignore`.
-- Add `/api/v1/health` endpoint.
-- Connect Mongoose to MongoDB.
-- Add README setup steps.
-**Exit check:** client loads, API health endpoint responds, database connection succeeds.
+## Phase 0 — Project foundation ✅
+- React + Vite frontend (`client/`) and Express + Mongoose backend (`server/`).
+- Environment validation (`env.js`, `validation.js`) and `.gitignore`.
+- `GET /api/v1/health` reporting API and database availability separately.
+- MongoDB connection helper and root scripts.
+- **Status:** Complete and verified (`foundation.test.js`, `http.test.js`).
 
-## Phase 1 — Authentication
-- User model and password hashing.
-- Register/login endpoints.
-- Auth middleware and `/auth/me`.
-- React auth context and login/register forms.
-- Protected routes.
-**Exit check:** register, login, refresh/session strategy and logout behavior work; password hash never appears in API response.
+## Phase 1 — Authentication & authorization ✅
+- `User` model with `passwordHash` (`select: false`) and `bcryptjs` (12 rounds).
+- Register, login, `/auth/me`, and logout endpoints with HttpOnly JWT cookies.
+- `requireAuth`, `requireRole`, and `requireSameOrigin` middleware.
+- `AuthContext`, `ProtectedRoute`, `AdminRoute`, and safe `seedAdmin.js`.
+- **Status:** Complete and verified (`auth.test.js`, `authState.test.js`).
 
-## Phase 2 — Issue CRUD and feed
-- Issue model and validation.
-- Create/list/detail endpoints.
-- Search, filters and pagination.
-- Feed, report form and issue detail UI.
-**Exit check:** create issue, see it in feed, filter it, open detail; invalid data is rejected server-side.
+## Phase 2 — Issue CRUD & feed ✅
+- `Issue` model with strict Zod validation and indexes.
+- Create, list, detail, `My Issues`, owner edit (while `open`), and soft-delete endpoints.
+- Safe regex-escaped search, category/status/priority/location filters, and pagination.
+- Feed, report form, and issue detail UI.
+- **Status:** Complete and verified (`issues.test.js`, `feedState.test.js`).
 
-## Phase 3 — Votes, comments and activity
-- Vote toggle service.
-- Comment model and endpoints.
-- Activity log model and creation service.
-- UI for voting, comments and activity timeline.
-**Exit check:** vote toggles once per user; comments persist; activity history is chronological.
+## Phase 3 — Votes, comments & activity ✅
+- Normalized `IssueVote` (unique compound `{ issue, user }`), `Comment`, and append-only `ActivityLog`.
+- Toggle vote endpoint, public comment CRUD (author/admin delete), and chronological paginated activity timeline.
+- Optional MongoDB transactions with standalone compensation fallback.
+- **Status:** Complete and verified (`interactions.test.js`).
 
-## Phase 4 — Admin workflow
-- Admin role and authorization middleware.
-- Status/priority/assignment endpoints.
-- Admin dashboard and issue management view.
-- Enforce status transition rules.
-**Exit check:** user role cannot access admin APIs; admin changes persist and create activity records.
+## Phase 4 — Admin dashboard & issue administration ✅
+- `GET /api/v1/admin/dashboard` with real MongoDB `$facet` aggregations and inline SVG charts.
+- `GET /api/v1/admin/issues` with search, category/status/priority/department filters, sorting (`newest`, `oldest`, `priority`), and pagination.
+- Centralized `statusTransitions.js` shared by admin and generic issue PATCH endpoints, plus `resolvedAt` tracking.
+- Priority, assignment/unassignment, department, and safe `/admin/users` endpoints.
+- Responsive `AdminLayout`, `AdminSidebar`, `AdminHeader`, `DashboardStatistics`, `RecentIssues`, and controls.
+- **Status:** Complete and verified (`admin.test.js`, `admin.test.jsx`, `adminState.test.js`, `adminApi.test.js`).
 
-## Phase 5 — Similar issue suggestions
-- Implement baseline keyword/text-search matching.
-- Return top 3–5 likely matches.
-- Show suggestions before final submission.
-- Explain that suggestions are approximate.
-**Exit check:** similar seeded issues appear; user can continue creating a report.
+## Phase 5 — UI/UX polish, security hardening & integration testing ✅
+- Unified sticky responsive `Header` with visible **Sign in** and **Get Started** buttons (removed legacy CSS hiding rule).
+- Improved landing page with 3-step `How it works` and live recent reports from MongoDB.
+- Global React `ErrorBoundary`, trimmed form validation, character counters, and synced `SearchBar`.
+- `100kb` JSON body limit, `CastError` handling, specific Zod auth errors, graceful-shutdown timeout guard, and named `rateLimit` export.
+- Resolved all npm vulnerabilities (`mongodb-memory-server@12.1.0`, `minimatch` override → `0` vulnerabilities).
+- Full 10-step User + 10-step Admin integration test suite (`integration.test.js`, `polish.test.jsx`).
+- **Status:** Complete and verified.
 
-## Phase 6 — Quality and submission
-- Automated tests for critical services and API routes.
-- Manual end-to-end test using `TEST_PLAN.md`.
-- Fix console/network/server errors.
-- Add seed script with demo data and a demo admin.
-- Add screenshots and Code0 activity log.
-- Deploy frontend, backend and database.
-**Exit check:** a reviewer can follow README instructions and complete a reporter-to-admin workflow.
+## Phase 6 — Cloud database, deployment prep & submission (Config complete; hosting deploy pending)
+- MongoDB Atlas connected live and seeded via idempotent `server/scripts/seedDemo.js`.
+- `render.yaml`, `client/vercel.json`, `validateClientOrigin`, `TRUST_PROXY`, `resolveApiBaseUrl()` (`VITE_API_BASE_URL` / `VITE_API_URL`), and deployment guides in `docs/SETUP.md`.
+- **Remaining manual actions:** Deploy Render backend & Vercel frontend, set production env vars, run live smoke test, capture real screenshots into `docs/screenshots/`, and add personal Code0 reflections in `docs/AI_USAGE_LOG.md`.
 
-## Suggested 4-day schedule
-- Day 1: foundation, database, auth, basic UI.
-- Day 2: issue CRUD, filters, detail page.
-- Day 3: comments, votes, admin workflow, activity timeline.
-- Day 4: similar suggestions, tests, polish, README and deployment.
-
-## Scope control
-If time is short, prioritize in this order:
-1. Authentication and roles.
-2. Issue create/list/detail.
-3. Admin status updates.
-4. Validation and error handling.
-5. Comments and votes.
-6. Activity timeline.
-7. Similar suggestions.
-8. Dashboard charts and optional image upload.
+## Future Enhancements (Deferred from MVP)
+- Similar-issue suggestions (`GET /api/v1/issues/similar`) using baseline keyword/text-search overlap.
+- Optional image attachments via signed cloud object storage.
+- Internal admin-only notes (`visibility: 'internal'`) and real-time notifications.

@@ -26,40 +26,44 @@ The browser never connects directly to MongoDB. All data access passes through a
               [ MongoDB ]
 ```
 
-## 3. Suggested repository structure
+## 3. Actual repository structure
 ```text
-resolve-x/
+ResolveX/
 ├── client/
-│   ├── public/
 │   └── src/
-│       ├── api/              # Axios instance and API functions
-│       ├── assets/
-│       ├── components/       # Shared UI components
-│       ├── context/          # Auth context
-│       ├── hooks/
-│       ├── layouts/
-│       ├── pages/
-│       ├── routes/           # ProtectedRoute, AdminRoute
-│       ├── utils/
+│       ├── admin/            # Admin state helpers & unit tests
+│       ├── auth/             # AuthContext, authState reducer & tests
+│       ├── components/       # Shared UI & ErrorBoundary
+│       │   └── admin/        # AdminLayout, Sidebar, Header, Charts, Controls
+│       ├── issues/           # Feed state helpers & tests
+│       ├── pages/            # Route pages & Vitest component tests
+│       ├── services/         # Axios client, API wrappers & tests
+│       ├── test/             # Vitest + RTL setup
 │       ├── App.jsx
-│       └── main.jsx
+│       ├── main.jsx
+│       └── styles.css
 ├── server/
+│   ├── scripts/              # seedAdmin.js, seedDemo.js
 │   ├── src/
-│   │   ├── config/           # DB and environment configuration
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   ├── validators/
-│   │   ├── utils/
+│   │   ├── admin/            # statusTransitions.js, schemas.js, service.js
+│   │   ├── auth/             # cookies.js, schemas.js, service.js
+│   │   ├── config/           # env.js, database.js, validation.js
+│   │   ├── controllers/      # Thin HTTP controllers
+│   │   ├── interactions/     # Votes, comments, append-only activityService.js
+│   │   ├── issues/           # schemas.js, service.js
+│   │   ├── middleware/       # auth.js, errorHandler.js, notFound.js, rateLimiters.js
+│   │   ├── models/           # User, Issue, IssueVote, Comment, ActivityLog
+│   │   ├── routes/           # health, auth, issues, comments, admin
 │   │   ├── app.js
 │   │   └── server.js
 │   ├── tests/
 │   └── package.json
 ├── docs/
 ├── prompts/
+├── .code0/tasks/
+├── render.yaml
 ├── .gitignore
+├── package.json
 └── README.md
 ```
 
@@ -105,9 +109,9 @@ Keep controllers thin. Put status-transition rules, vote toggling and activity c
 - Register/login returns a signed JWT.
 - JWT secret and expiry are environment variables.
 - Passwords are hashed using bcrypt.
-- For a simple assessment MVP, store the token in memory or use a carefully configured httpOnly cookie. If using localStorage for simplicity, explicitly acknowledge the XSS trade-off and never store passwords.
-- `protect` middleware verifies token and loads the user.
-- `requireRole("admin")` enforces admin access server-side. Hiding admin buttons in React is not security.
+- Tokens are issued exclusively in `HttpOnly` cookies (`resolvex_auth`) with `SameSite=Lax` locally and `SameSite=None; Secure` for cross-site production (`CLIENT_ORIGIN` enforced). Never stored in `localStorage`.
+- `requireAuth` middleware verifies the cookie JWT and loads the active user from MongoDB.
+- `requireRole('admin')` enforces admin access server-side. Hiding admin buttons in React is not security.
 
 ## 7. Error handling
 Create typed application errors with `statusCode` and optional field errors. A final Express error middleware should:

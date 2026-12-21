@@ -39,9 +39,8 @@ Authentication responses contain `{ success, data: { user } }`; password hashes 
 | POST | `/issues/:id/vote` | User | Toggle vote |
 | GET | `/issues/:id/votes` | User | Return vote count and current user's vote state |
 | GET | `/issues/:id/activity` | User | Read chronological paginated activity |
-| PATCH | `/issues/:id/status` | Admin | Change status |
-| PATCH | `/issues/:id/priority` | Admin | Change priority |
-| PATCH | `/issues/:id/assignment` | Admin | Assign/unassign |
+
+*(Note: Dedicated admin status/priority/assignment/department mutations live under `/api/v1/admin/issues/:id/*` below; admins may also edit those fields via `PATCH /api/v1/issues/:id`.)*
 
 List query parameters:
 - `page` (default 1)
@@ -87,7 +86,7 @@ Vote responses use `{ "success": true, "data": { "count": 3, "voted": true } }`.
 
 Activity records are server-created and append-only through the API. `GET /issues/:id/activity?page=1&limit=20` requires authentication and returns chronological records with safe actor names and pagination metadata. The server generates activity messages and changes; clients cannot create, update, or delete events.
 
-## Similar issues
+## Similar issues *(Planned / Not yet implemented)*
 | Method | Endpoint | Auth | Purpose |
 |---|---|---|---|
 | GET | `/issues/similar` | User | Find likely similar issues |

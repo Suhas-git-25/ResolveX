@@ -60,6 +60,19 @@ The test command runs the backend test suite, frontend state/API unit tests, and
 | `VITE_API_BASE_URL` | Yes (prod) | `http://localhost:5000/api/v1` | Backend API base URL including `/api/v1` |
 | `VITE_API_URL` | Optional alias | — | Supported fallback if `VITE_API_BASE_URL` is unset |
 
+## Demo Data & Accounts
+Populate your database idempotently with 8 realistic issues, votes, comments, and activity logs:
+
+```bash
+npm run seed:demo --prefix server
+```
+
+- **Admin:** `admin@resolvex.demo` / `AdminDemo123!`
+- **User:** `maya@resolvex.demo` / `UserDemo123!`
+- **User:** `arjun@resolvex.demo` / `UserDemo123!`
+
+*(Use `npm run seed:admin --prefix server` with strong `ADMIN_EMAIL` / `ADMIN_PASSWORD` in production instead of demo credentials.)*
+
 ## MongoDB Atlas Setup
 1. Create a free **M0** cluster and a database user with a strong password.
 2. Under **Security → Network Access**, add your current IP for local dev. For Render deployment, add Render's outbound IPs (or `0.0.0.0/0` only if dynamic egress is required).
