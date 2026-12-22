@@ -10,8 +10,10 @@
 
 **ResolveX** is a full-stack MERN community issue-reporting and resolution platform built for the **Frigga Cloud Software Developer Intern** assessment. Residents and team members can report problems, support existing reports through voting, discuss progress via comments, and track every state change on a chronological activity timeline. Administrators manage triage through a dedicated, role-protected dashboard with live database statistics, centralized status transitions, priority management, and user/department assignment.
 
-
-- **Live Demo:** *Pending deployment — follow the [Render & Vercel steps in docs/SETUP.md](docs/SETUP.md) and replace this line with your live URLs.*
+- **GitHub Repository:** https://github.com/Suhas-git-25/ResolveX
+- **Live Frontend (Vercel):** https://resolve-x-rho.vercel.app
+- **Live Backend API (Render):** https://resolvex-fe6o.onrender.com/api/v1
+- **API Health Check:** https://resolvex-fe6o.onrender.com/api/v1/health
 
 ---
 
@@ -255,10 +257,10 @@ npm audit --prefix client
 
 ## Deployment
 
-Prepared for:
+Deployed live on:
 - **Database:** MongoDB Atlas (M0 free tier)
-- **Backend:** Render using [render.yaml](render.yaml) (`rootDir: server`, `healthCheckPath: /api/v1/health`)
-- **Frontend:** Vercel using [client/vercel.json](client/vercel.json) (SPA fallback rewrites)
+- **Backend:** Render (`https://resolvex-fe6o.onrender.com`, configured via [render.yaml](render.yaml), `rootDir: server`, `healthCheckPath: /api/v1/health`)
+- **Frontend:** Vercel (`https://resolve-x-rho.vercel.app`, configured via [client/vercel.json](client/vercel.json) SPA fallback rewrites)
 
 Complete step-by-step instructions and troubleshooting live in [docs/SETUP.md](docs/SETUP.md).
 
@@ -266,15 +268,22 @@ Complete step-by-step instructions and troubleshooting live in [docs/SETUP.md](d
 
 ## Screenshots
 
-> Add real screenshots captured from your running app (place images inside `docs/screenshots/` and replace the placeholders below—no fake images are committed):
+Real full-page captures from the live deployment (`https://resolve-x-rho.vercel.app`):
 
-| View | Screenshot |
-|---|---|
-| Landing Page | *To be captured from `/` (`docs/screenshots/landing.png`)* |
-| Issue Feed & Filters | *To be captured from `/issues` (`docs/screenshots/issue-feed.png`)* |
-| Issue Details, Voting, Comments & Timeline | *To be captured from `/issues/:id` (`docs/screenshots/issue-details.png`)* |
-| Admin Dashboard & Charts | *To be captured from `/admin` (`docs/screenshots/admin-dashboard.png`)* |
-| Admin Issue Management | *To be captured from `/admin/issues` (`docs/screenshots/admin-issues.png`)* |
+### Landing Page
+![ResolveX Landing Page](docs/screenshots/landing.png)
+
+### Issue Feed & Filters
+![ResolveX Issue Feed](docs/screenshots/issue-feed.png)
+
+### Issue Details, Voting, Comments & Activity Timeline
+![ResolveX Issue Details](docs/screenshots/issue-details.png)
+
+### Admin Dashboard & Live Charts
+![ResolveX Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Admin Issue Management Table
+![ResolveX Admin Issue Management](docs/screenshots/admin-issues.png)
 
 ---
 
