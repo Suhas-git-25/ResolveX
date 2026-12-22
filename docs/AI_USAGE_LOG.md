@@ -74,9 +74,9 @@ This log documents concrete AI-assisted development activities for the **Frigga 
 
 ---
 
-## Personal Reflection (Complete Before Final Submission)
-- **Where Code0 saved the most time:** *[Add your own reflection]*
-- **One suggestion I rejected or changed and why:** *[Add your own reflection]*
-- **One bug I caught during manual testing:** *[Add your own reflection, e.g., hidden Sign in / Get Started buttons or Atlas URI parsing]*
-- **What I understand better now:** *[Add your own reflection]*
-- **Known limitation of AI-assisted development:** *[Add your own reflection]*
+## Personal Reflection
+- **Where Code0 saved the most time:** Scaffolding repetitive vertical slices consistently across Phases 0–4—Express routes, Zod validation schemas, Mongoose indexes, React form/list boilerplate, and thorough test suites—while keeping the architecture clean and modular.
+- **One suggestion I rejected or changed and why:** Avoided adding a heavy third-party charting library on the Admin Dashboard and built lightweight inline SVG/CSS charts instead, keeping the client bundle smaller and avoiding unnecessary dependencies/vulnerabilities. Similarly, instead of running `npm audit fix --force` blindly, I upgraded only `mongodb-memory-server` and pinned `minimatch` via `overrides`, verifying compatibility with `nodemon` and tests.
+- **One bug I caught during manual testing:** Three real issues surfaced during hands-on testing: (1) a leftover CSS rule (`.account > .signin, .account > .button-dark { display: none; }`) hid the Sign in and Get Started buttons in the consolidated header; (2) MongoDB Atlas rejected the connection due to placeholder `<...>` brackets, an unencoded `@`, and missing IP whitelist entries; and (3) production sign-in initially failed on Vercel because Render's `CLIENT_ORIGIN` was still set to `http://localhost:5173` and a hardcoded `PORT=5000` overrode Render's port `10000`. Also spotted `"All categorys"` / `"All statuss"` / `"All prioritys"` dropdown typos during screenshot review.
+- **What I understand better now:** How cross-site cookie authentication works in real deployments (`SameSite=None; Secure`, exact `CLIENT_ORIGIN` matching for CORS + CSRF checks, and `trust proxy` behind Render), why centralized server-side authorization and status-transition guards matter more than UI restrictions, and how to design normalized MongoDB collections (`IssueVote`, `Comment`, `ActivityLog`) with unique indexes and aggregation pipelines.
+- **Known limitation of AI-assisted development:** AI tools can generate clean individual files quickly, yet still miss integration mismatches across environments—such as leftover CSS rules from earlier phases, swallowed database error messages, deployment port/origin mismatches, or stale documentation. Independent testing, live smoke tests, and reading diffs remain essential before shipping.
